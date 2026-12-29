@@ -1,0 +1,38 @@
+@import "tailwindcss";
+@theme {
+  --color-ink: #17211b;
+  --color-leaf: #0f5c3f;
+  --color-mist: #eef4ef;
+  --color-chili: #c8321e;
+  --color-sun: #ffc53d;
+  --font-display: "Bricolage Grotesque", system-ui, sans-serif;
+}
+body { @apply bg-white text-ink antialiased; }
+h1, h2 { font-family: var(--font-display); }
+:focus-visible { outline: 3px solid var(--color-sun); outline-offset: 2px; }
+.btn { @apply inline-flex min-h-11 items-center justify-center rounded-lg bg-leaf px-5 font-semibold text-white disabled:opacity-50; }
+.field { @apply min-h-11 w-full rounded-lg border border-ink/30 bg-white px-3; }
+.btn2 { @apply inline-flex min-h-11 items-center justify-center rounded-lg border border-leaf px-4 font-semibold text-leaf disabled:opacity-50; }
+.card { @apply rounded-xl border border-ink/15 p-4; }
+@media print { body * { visibility: hidden; } .slip, .slip * { visibility: visible; } .slip { position: absolute; top: 0; left: 0; width: 72mm; border: 0; font-size: 14px; } .noprint { display: none; } }
+
+body { background: var(--color-mist); }
+.shell { display: flex; flex-direction: column; min-height: 100vh; }
+.side { display: flex; gap: .25rem; align-items: center; overflow-x: auto; background: var(--color-ink); color: white; padding: .5rem .75rem; position: sticky; top: 0; z-index: 10; }
+.side a, .side button { white-space: nowrap; border-radius: .5rem; padding: .6rem .9rem; }
+.side a[aria-current="page"] { background: var(--color-sun); color: var(--color-ink); font-weight: 700; }
+.side a:hover:not([aria-current]) { background: rgb(255 255 255 / .12); }
+.main { min-width: 0; flex: 1; padding: 1.25rem 1rem 4rem; }
+@media (min-width: 900px) {
+  .shell { flex-direction: row; }
+  .side { flex-direction: column; align-items: stretch; width: 14rem; height: 100vh; padding: 1rem; }
+  .side .out { margin-top: auto; text-align: left; }
+}
+.card { background: white; border-color: transparent; box-shadow: 0 1px 3px rgb(23 33 27 / .12); }
+.order { border-top: 6px solid var(--color-leaf); }
+.order[data-status="placed"] { border-top-color: var(--color-sun); }
+.order[data-status="awaiting_payment"] { border-top-color: var(--color-chili); }
+.order[data-status="out_for_delivery"] { border-top-color: #4d2275; }
+table th, table td { padding: .5rem .75rem; }
+table { background: white; border-radius: .75rem; }
+@media print { .shell, .main { display: block; padding: 0; } }

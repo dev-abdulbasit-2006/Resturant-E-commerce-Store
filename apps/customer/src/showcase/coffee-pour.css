@@ -1,0 +1,683 @@
+/* Coffee page. Colours of a flavour come from variables set on its own block; the bar takes its colour from data-tone. */
+.cp-fit {
+  position: relative;
+  width: 100%;
+  height: 100dvh;
+  overflow: hidden;
+  transition: background-color 0.6s ease;
+}
+.cp-fit > .cp-root {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+}
+.cp-root {
+  position: relative;
+  width: 1440px;
+  height: 810px;
+  overflow: hidden;
+  isolation: isolate;
+  background: #fff3e2;
+  color: #2c1208;
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  outline: none;
+  touch-action: none;
+  user-select: none;
+}
+.cp-root *,
+.cp-root *::before,
+.cp-root *::after {
+  box-sizing: border-box;
+}
+.cp-root :where(h1, h2, h3, p, ul, dl, dd, hr) {
+  margin: 0;
+  padding: 0;
+}
+.cp-root :where(ul) {
+  list-style: none;
+}
+.cp-root :where(button) {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+.cp-root button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+.cp-root h1,
+.cp-root h2,
+.cp-root h3 {
+  font-family: 'Anybody', 'Arial Black', sans-serif;
+  font-weight: 800;
+  font-stretch: 92%;
+  letter-spacing: -0.015em;
+  line-height: 1.02;
+  text-wrap: balance;
+}
+.cp-stage {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+.cp-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* ───────── the bar ───────── */
+[data-ink] {
+  color: var(--bar);
+  --bar: #2c1208;
+  transition: color 0.35s ease;
+}
+[data-tone='drink'] { --bar: #fff2e2; }
+[data-tone='pizza'] { --bar: #4c0419; }
+[data-tone='sandwich'] { --bar: #402000; }
+[data-tone='roll'] { --bar: #0e2a08; }
+[data-tone='chowmein'] { --bar: #fff; }
+[data-tone='burger'] { --bar: #380d00; }
+[data-tone='menu'] { --bar: #2c1208; }
+[data-tone='cafe'] { --bar: #fff2e2; }
+.cp-bar {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 4;
+  height: 94px;
+  pointer-events: none;
+}
+.cp-bar > * {
+  position: absolute;
+  top: 25px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  pointer-events: auto;
+}
+.cp-root .cp-logo {
+  left: 72px;
+  gap: 12px;
+  font-family: 'Anybody', sans-serif;
+  font-weight: 700;
+  font-size: 19px;
+}
+.cp-bar nav {
+  left: 50%;
+  gap: 34px;
+  transform: translateX(-50%);
+  font-weight: 550;
+}
+.cp-bar nav button {
+  position: relative;
+  padding: 10px 2px;
+}
+.cp-bar nav button::after {
+  content: '';
+  position: absolute;
+  inset: auto 2px 6px;
+  height: 2px;
+  border-radius: 2px;
+  background: currentColor;
+  transform: scaleX(0);
+  transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.cp-bar nav button:hover::after,
+.cp-bar nav button[aria-current='true']::after {
+  transform: scaleX(1);
+}
+.cp-root .cp-bag {
+  right: 72px;
+  gap: 9px;
+  padding: 0 8px 0 17px;
+  border-radius: 22px;
+  font-weight: 600;
+  background: color-mix(in srgb, var(--bar) 13%, transparent);
+  transition: color 0.35s ease, background-color 0.35s ease;
+}
+.cp-root .cp-bag[data-tone='cafe'] {
+  background: rgb(44 18 8 / 62%);
+}
+.cp-bag > span {
+  display: grid;
+}
+.cp-bag b {
+  display: grid;
+  place-items: center;
+  min-width: 28px;
+  height: 28px;
+  margin-left: 2px;
+  border-radius: 14px;
+  background: var(--bar);
+  transition: background-color 0.35s ease;
+  font-size: 14px;
+}
+.cp-bag b .cp-roll {
+  color: #fff;
+}
+.cp-bag[data-tone='drink'] b .cp-roll,
+.cp-bag[data-tone='cafe'] b .cp-roll {
+  color: #35150a;
+}
+.cp-say {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+/* ───────── first screen ───────── */
+.cp-hero {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+}
+.cp-side {
+  position: absolute;
+  top: 500px;
+  width: 316px;
+  color: var(--ink);
+}
+.cp-left {
+  left: 72px;
+}
+.cp-right {
+  right: 72px;
+}
+.cp-side h1 {
+  font-size: 44px;
+}
+.cp-side p {
+  font-size: 17px;
+  line-height: 1.48;
+  color: var(--soft);
+  text-wrap: pretty;
+}
+.cp-left p {
+  margin-top: 16px;
+}
+.cp-left ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  margin-top: 18px;
+  font-size: 14.5px;
+  font-weight: 600;
+}
+.cp-left li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.cp-left li::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--button);
+}
+.cp-sizes {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin-top: 18px;
+}
+.cp-sizes button {
+  position: relative;
+  display: grid;
+  padding: 9px 0 10px 14px;
+  text-align: left;
+  border-radius: 16px;
+  line-height: 1.25;
+}
+.cp-sizes button i {
+  position: absolute;
+  inset: 0;
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--ink) 13%, transparent);
+  box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--ink) 42%, transparent);
+}
+.cp-sizes b {
+  font-size: 15px;
+  font-weight: 650;
+}
+.cp-sizes span {
+  font-size: 13px;
+  color: var(--soft);
+}
+.cp-right hr {
+  height: 1.5px;
+  margin: 18px 0;
+  border: 0;
+  background: var(--line);
+}
+.cp-order {
+  display: flex;
+  gap: 12px;
+}
+.cp-stepper {
+  display: grid;
+  grid-template-columns: 40px 26px 40px;
+  align-items: center;
+  height: 54px;
+  border-radius: 27px;
+  box-shadow: inset 0 0 0 1.5px color-mix(in srgb, currentColor 34%, transparent);
+  font-weight: 650;
+  text-align: center;
+}
+.cp-stepper button {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  transition: opacity 0.2s ease, transform 0.12s ease;
+}
+.cp-stepper button:active {
+  transform: scale(0.8);
+}
+.cp-stepper button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.cp-roll {
+  position: relative;
+  display: inline-grid;
+  justify-items: center;
+  overflow: hidden;
+  font-variant-numeric: tabular-nums;
+}
+.cp-roll > span {
+  display: block;
+  white-space: nowrap;
+}
+.cp-root .cp-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  height: 46px;
+  padding: 0 20px;
+  border-radius: 27px;
+  background: linear-gradient(color-mix(in srgb, var(--button) 86%, #fff), var(--button) 55%);
+  color: var(--on-button);
+  font-weight: 650;
+  white-space: nowrap;
+  box-shadow: 0 10px 22px -10px color-mix(in srgb, var(--edge) 60%, #000 50%), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1), filter 0.2s ease;
+}
+.cp-root .cp-btn:hover {
+  filter: brightness(1.07);
+  transform: translateY(-1px);
+}
+.cp-root .cp-btn:active {
+  transform: scale(0.96);
+}
+.cp-root .cp-btn-big {
+  flex: 1;
+  height: 54px;
+  padding: 0 24px;
+}
+.cp-picker {
+  position: absolute;
+  left: 50%;
+  bottom: 18px;
+  display: flex;
+  align-items: center;
+  height: 40px;
+  transform: translateX(-50%);
+}
+.cp-picker button {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 40px;
+}
+.cp-picker .cp-dot {
+  width: 30px;
+}
+.cp-dot i {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  box-shadow: 0 0 0 0 var(--bar), inset 0 1px 1px rgba(255, 255, 255, 0.55), 0 1px 3px rgba(0, 0, 0, 0.3);
+  transition: transform 0.4s cubic-bezier(0.3, 1.5, 0.5, 1), box-shadow 0.3s ease;
+}
+.cp-dot[aria-current='true'] i {
+  transform: scale(1.25);
+  box-shadow: 0 0 0 2px var(--bar), inset 0 1px 1px rgba(255, 255, 255, 0.55), 0 1px 3px rgba(0, 0, 0, 0.3);
+}
+
+/* ───────── menu ───────── */
+.cp-h2 {
+  font-size: 58px;
+}
+.cp-menu {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+.cp-menu .cp-h2 {
+  position: absolute;
+  left: 72px;
+  top: 104px;
+}
+.cp-menu-note {
+  position: absolute;
+  right: 72px;
+  top: 112px;
+  width: 330px;
+  font-size: 17px;
+  line-height: 1.45;
+  color: #6a4633;
+}
+.cp-card {
+  position: absolute;
+  left: 0;
+  overflow: hidden;
+  border-radius: 38px;
+  color: var(--ink);
+  background: radial-gradient(120% 78% at 50% 34%, var(--mid), var(--edge));
+  box-shadow: 0 34px 60px -34px color-mix(in srgb, var(--edge) 80%, #000);
+}
+.cp-card-word {
+  position: absolute;
+  inset: 30px 0 auto;
+  text-align: center;
+  font-family: 'Anybody', sans-serif;
+  font-weight: 900;
+  line-height: 1;
+  color: var(--word);
+  opacity: 0.55;
+}
+.cp-card-foot {
+  position: absolute;
+  inset: auto 26px 24px 28px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+}
+.cp-card h3 {
+  font-size: 25px;
+}
+.cp-card-price {
+  display: block;
+  margin-top: 7px;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+  color: var(--soft);
+}
+
+/* ───────── café ───────── */
+.cp-cafe {
+  position: absolute;
+  left: 72px;
+  top: 138px;
+  z-index: 3;
+  width: 470px;
+  color: #fff2e2;
+  --button: #ffdca6;
+  --on-button: #35150a;
+  --edge: #fff2e2;
+}
+.cp-cafe p {
+  width: 420px;
+  margin-top: 18px;
+  font-size: 18px;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+.cp-place-card {
+  display: flex;
+  align-items: center;
+  width: 404px;
+  margin: 20px 0 18px;
+  padding: 7px;
+  border-radius: 22px;
+  background: rgb(38 15 7 / 66%);
+  box-shadow: inset 0 0 0 1px rgb(255 242 226 / 14%), 0 18px 34px -18px rgb(20 6 0 / 70%);
+  font-style: normal;
+}
+.cp-map,
+.cp-front {
+  flex: none;
+  height: 88px;
+  object-fit: cover;
+}
+.cp-map {
+  position: relative;
+  width: 132px;
+  overflow: hidden;
+  border-radius: 16px 6px 6px 16px;
+}
+/* the camera comes down on the café as the page arrives */
+.cp-map img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(calc(1 + 0.4 * var(--near, 1)));
+}
+.cp-map svg {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  color: #ff5a1f;
+  opacity: min(1, var(--pin, 1) * 3);
+  transform: translate(-50%, calc(-92% - 46px * (1 - var(--pin, 1))));
+  filter: drop-shadow(0 3px 4px rgb(20 6 0 / 55%));
+}
+/* one ring on the ground where the pin lands */
+.cp-map i {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 34px;
+  height: 34px;
+  margin: -17px;
+  border: 1.5px solid #fff2e2;
+  border-radius: 50%;
+  background: rgb(255 90 31 / 26%);
+  opacity: var(--ring, 1);
+  transform: scale(var(--ring, 1));
+}
+.cp-front {
+  width: 74px;
+  margin-left: 4px;
+  border-radius: 6px 16px 16px 6px;
+}
+.cp-where {
+  display: grid;
+  gap: 1px;
+  padding-left: 15px;
+  font-size: 14px;
+  line-height: 1.45;
+  white-space: nowrap;
+}
+.cp-where strong {
+  font-size: 17px;
+  font-weight: 650;
+}
+.cp-where span {
+  color: rgb(255 242 226 / 82%);
+}
+
+/* ───────── bag ───────── */
+.cp-drawer {
+  position: absolute;
+  inset: 18px 18px 18px auto;
+  z-index: 6;
+  display: flex;
+  flex-direction: column;
+  width: 412px;
+  padding: 26px;
+  border-radius: 34px;
+  background: rgba(255, 249, 240, 0.94);
+  backdrop-filter: blur(24px) saturate(1.5);
+  color: #2c1208;
+  box-shadow: 0 40px 90px -20px rgba(30, 8, 0, 0.55), inset 0 0 0 1px rgba(255, 255, 255, 0.6);
+  --button: #35150a;
+  --on-button: #fff2e2;
+  --edge: #35150a;
+}
+.cp-drawer-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.cp-drawer h2 {
+  font-size: 31px;
+}
+.cp-drawer-top button {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: rgba(44, 18, 8, 0.07);
+}
+.cp-lines {
+  flex: 1;
+  margin: 18px -8px 0;
+  padding: 0 8px;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.cp-lines li {
+  display: flex;
+  gap: 16px;
+  padding: 12px 0;
+}
+.cp-lines li + li {
+  border-top: 1px solid rgba(44, 18, 8, 0.1);
+}
+.cp-lines li > div {
+  flex: 1;
+  display: grid;
+  justify-items: start;
+  line-height: 1.35;
+}
+.cp-lines li > div > span {
+  font-size: 14.5px;
+  color: #6a4633;
+}
+.cp-lines em {
+  font-style: normal;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+.cp-lines .cp-stepper {
+  grid-template-columns: 32px 24px 32px;
+  height: 34px;
+  margin-top: 8px;
+}
+.cp-thumb {
+  display: grid;
+  place-items: center;
+  width: 78px;
+  height: 104px;
+  border-radius: 20px;
+}
+.cp-thumb img {
+  height: 92px;
+  width: auto;
+}
+.cp-total {
+  display: flex;
+  justify-content: space-between;
+  padding: 16px 0;
+  border-top: 1px solid rgba(44, 18, 8, 0.14);
+  font-size: 21px;
+  font-weight: 700;
+}
+.cp-root .cp-place {
+  position: relative;
+  height: 58px;
+  overflow: hidden;
+  border-radius: 29px;
+  background: #f0d8b8;
+  color: #fff2e2;
+  font-weight: 650;
+  font-size: 17px;
+}
+.cp-place i {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, #6a3115, #35150a);
+}
+.cp-place[data-busy] i {
+  animation: cp-fill 1.45s cubic-bezier(0.5, 0, 0.3, 1) both;
+}
+.cp-place[data-busy] {
+  color: #b98a63;
+}
+.cp-place span {
+  position: relative;
+}
+.cp-place[data-busy] span {
+  color: #fff;
+  mix-blend-mode: difference;
+}
+@keyframes cp-fill {
+  from {
+    transform: translateX(-100%);
+  }
+}
+.cp-empty {
+  flex: 1;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 10px;
+  text-align: center;
+}
+.cp-empty h3 {
+  font-size: 24px;
+}
+.cp-empty p {
+  max-width: 270px;
+  margin-bottom: 10px;
+  color: #6a4633;
+}
+.cp-done {
+  display: grid;
+  place-items: center;
+  width: 78px;
+  height: 78px;
+  margin-bottom: 8px;
+  border-radius: 50%;
+  background: #17552f;
+  color: #fff;
+}
+.cp-check {
+  stroke-dasharray: 1 1;
+  animation: cp-draw 0.7s 0.15s cubic-bezier(0.6, 0, 0.2, 1) both;
+}
+@keyframes cp-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cp-check,
+  .cp-place[data-busy] i {
+    animation-duration: 0.01s;
+  }
+}
+
+.cp-sizes:empty { display: none; }
+.cp-fit > .cp-root { overflow: visible; }
+.cp-stage { overflow: visible; }
+.cp-canvas { pointer-events: none; max-width: none; }
+.cp-problem { position: absolute; left: 50%; bottom: 72px; translate: -50% 0; z-index: 9; background: #fff; color: #7a0a0a; border-radius: 12px; padding: 12px 18px; font-weight: 700; }
+a.cp-place { display: grid; place-items: center; }
+.cp-full { position: absolute; right: 250px; top: 36px; z-index: 5; pointer-events: auto; color: var(--bar); font-weight: 700; text-decoration: underline; }
+.cp-btn:disabled { opacity: .55; }
+.cp-reserve { display: inline-block; margin-left: 12px; padding: 14px 24px; border: 2px solid #ffe2b8; border-radius: 999px; color: #ffe2b8; font-weight: 700; pointer-events: auto; }

@@ -1,0 +1,20 @@
+# Weekly encrypted database backup. Use only in a PRIVATE repository.
+name: backup
+on:
+  schedule: [{ cron: "0 22 * * 0" }]
+  workflow_dispatch:
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Dump and encrypt
+        env:
+          URL: ${{ secrets.DATABASE_URL }}
+          PASS: ${{ secrets.BACKUP_PASSPHRASE }}
+        run: |
+          set -euo pipefail
+          test -n "$PASS"
+          docker run --rm -e URL postgres:17 sh -c 'pg_dump "$URL" --no-owner -n public -n auth' |
+            gpg --batch --pinentry-mode loopback --passphrase "$PASS" --symmetric -o backup.sql.gpg
+      - uses: actions/upload-artifact@v4
+        with: { name: database-backup, path: backup.sql.gpg, retention-days: 90 }

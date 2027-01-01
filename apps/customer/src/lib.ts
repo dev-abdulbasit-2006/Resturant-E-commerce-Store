@@ -26,7 +26,10 @@ export type Order = {
 export const rs = (n: number) => `Rs ${n.toLocaleString("en-PK")}`;
 export const imageUrl = (path: string) => `${env.VITE_SUPABASE_URL}/storage/v1/object/public/menu/${path}`;
 
-export async function api<T>(path: string, body?: unknown): Promise<T> {
+// Render's free server sleeps. Wake it as soon as the site opens.
+if (CONFIGURED) void fetch(`${API_URL}/health`).catch(() => {});
+
+export async function api<T>(path: string, body?: unknown, retried = false): Promise<T> {
   const { data } = await supabase.auth.getSession();
   const token = data.session?.access_token;
   const res = await fetch(`${API_URL}/api/v1${path}`, {
@@ -36,7 +39,18 @@ export async function api<T>(path: string, body?: unknown): Promise<T> {
       ...(body ? { "Content-Type": "application/json" } : {}),
       ...(token ? { Authorization: `Bearer ${token}` } : {}),
     },
+  }).catch(() => {
+    throw new Error("Cannot reach the server. Check your internet and try again in a minute.");
   });
+  if (res.status === 401 && token && !retried) {
+    // The saved login is no longer accepted: drop it. A guest gets a new one and the request is sent again.
+    const guest = data.session?.user.is_anonymous;
+    await supabase.auth.signOut({ scope: "local" });
+    if (guest) {
+      const again = await supabase.auth.signInAnonymously();
+      if (!again.error) return api<T>(path, body, true);
+    }
+  }
   if (!res.ok) {
     if (res.status === 404 && path.startsWith("/products/")) throw new Error("not in the database. Run: python add_dishes.py");
     const detail = (await res.json().catch(() => null))?.detail;

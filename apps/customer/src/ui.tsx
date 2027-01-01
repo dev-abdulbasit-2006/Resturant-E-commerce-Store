@@ -1,4 +1,5 @@
 import { motion } from "motion/react";
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { useCart } from "./cart";
 import { imageUrl, rs, type Product } from "./lib";
@@ -74,6 +75,12 @@ export function ProductList({ products }: { products: Product[] }) {
 }
 
 export function Status({ loading, error }: { loading?: boolean; error?: Error | null }) {
+  const [slow, setSlow] = useState(false);
+  useEffect(() => {
+    if (!loading) return setSlow(false);
+    const timer = setTimeout(() => setSlow(true), 4000);
+    return () => clearTimeout(timer);
+  }, [loading]);
   if (error) return <p role="alert" className="py-6 text-chili">{error.message} Refresh the page to try again.</p>;
-  return loading ? <p className="py-6">Loading…</p> : null;
+  return loading ? <p className="py-6">{slow ? "The server is waking up. This can take about a minute." : "Loading…"}</p> : null;
 }

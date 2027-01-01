@@ -1,4 +1,5 @@
 """Checks Supabase access tokens. The role always comes from our database, never from the token."""
+import logging
 import uuid
 from functools import lru_cache
 from typing import Annotated
@@ -36,10 +37,12 @@ def current_user(db: Db, cred: Annotated[HTTPAuthorizationCredentials | None, De
         user_id = uuid.UUID(claims["sub"])
     except jwt.exceptions.PyJWKClientConnectionError:
         raise HTTPException(503, "Login service unavailable. Try again.")
-    except (jwt.PyJWTError, ValueError):
+    except (jwt.PyJWTError, ValueError) as error:
+        logging.getLogger("uvicorn.error").warning("Login rejected: %s: %s", type(error).__name__, error)
         raise denied
     profile = db.get(Profile, user_id)
     if not profile:
+        logging.getLogger("uvicorn.error").warning("Login rejected: no profile row. Run alembic upgrade head.")
         raise denied
     return profile
 

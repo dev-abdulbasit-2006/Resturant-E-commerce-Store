@@ -673,7 +673,7 @@
 }
 
 .cp-sizes:empty { display: none; }
-.cp-fit > .cp-root { overflow: visible; }
+.cp-fit > .cp-root { overflow: visible; background: transparent; }
 .cp-stage { overflow: visible; }
 .cp-canvas { pointer-events: none; max-width: none; }
 .cp-problem { position: absolute; left: 50%; bottom: 72px; translate: -50% 0; z-index: 9; background: #fff; color: #7a0a0a; border-radius: 12px; padding: 12px 18px; font-weight: 700; }

@@ -4,7 +4,6 @@ import { Link } from "react-router-dom";
 import { api, NAME } from "../lib";
 import { CAFE } from "../showcase/data";
 import "./Checkout.css";
-import { motion } from "motion/react";
 import CAFE_BG from "../showcase/assets/cafe.webp";
 
 export default function Visit() {
@@ -66,13 +65,12 @@ export function CafeHero({ id }: { id?: string }) {
   return (
       <section id={id} className={`visit-hero relative flex ${id ? "min-h-[100svh] pb-8" : "-mt-6 mb-6 min-h-[calc(100svh-7rem)]"} flex-col justify-end overflow-hidden p-5 text-white`}
         style={{ marginInline: "calc(50% - 50vw)" }}>
-        <motion.img src={CAFE_BG} alt="" className="absolute inset-0 h-full w-full object-cover"
-          animate={{ scale: [1, 1.12], x: ["0%", "-3%"] }} transition={{ duration: 14, repeat: Infinity, repeatType: "reverse" }} />
+        <img src={CAFE_BG} alt="" className="absolute inset-0 h-full w-full object-cover" />
         <div className="absolute inset-0 bg-gradient-to-t from-[#2a1006] via-[#2a1006]/50 to-transparent" />
         <div className="relative space-y-3">
           <h2 className="!m-0 !text-5xl leading-none">{CAFE.title}</h2>
           <p>{CAFE.body}</p>
-          <div className="flex gap-3 rounded-2xl bg-black/45 p-3 backdrop-blur">
+          <div className="flex gap-3 rounded-2xl bg-black/45 p-3">
             <img src={CAFE.place.aerial} alt="Restaurant area" className="size-20 rounded-xl object-cover" />
             <p className="text-sm"><strong className="block">{data?.address || CAFE.place.street}</strong>{data?.area || CAFE.place.near}<br />{data?.hours_text || CAFE.place.hours}</p>
           </div>

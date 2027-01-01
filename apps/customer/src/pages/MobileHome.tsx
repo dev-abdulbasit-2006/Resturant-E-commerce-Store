@@ -15,6 +15,17 @@ const bit = (sheet: string, cell: number, size: number) => ({
   width: size, height: size, backgroundImage: `url(${sheet})`, backgroundSize: "300%",
   backgroundPosition: `${(cell % 3) * 50}% ${Math.floor(cell / 3) * 50}%`,
 });
+/* Three layers of sea that drift sideways. Only transforms move, so phones stay smooth. */
+const Sea = ({ color }: { color: string }) => (
+  <div aria-hidden className="sea">
+    {[0.4, 0.65, 1].map((opacity) => (
+      <svg key={opacity} viewBox="0 0 800 90" preserveAspectRatio="none" fill={color} opacity={opacity}>
+        <path d="M0 40C50 0 150 0 200 40S350 80 400 40S550 0 600 40S750 80 800 40V90H0Z" />
+      </svg>
+    ))}
+  </div>
+);
+
 export default function MobileHome() {
   const [{ index, prev }, setPage] = useState({ index: 0, prev: 0 });
   const d = DRINKS[index];
@@ -54,10 +65,11 @@ export default function MobileHome() {
 
   return (
     <div className="mstage" style={{ marginInline: "calc(50% - 50vw)" }}>
-        {/* banner */}
-        <motion.section id="home" aria-roledescription="carousel" className="relative h-[100svh]" style={{ color: d.theme.ink, touchAction: "pan-y" }}
+        {/* banner: stays still while the sea rises over it */}
+        <div id="home" />
+        <motion.section aria-roledescription="carousel" className="sticky top-0 h-[100svh]" style={{ color: d.theme.ink, touchAction: "pan-y" }}
           onPanEnd={(_, info) => Math.abs(info.offset.x) > 45 && Math.abs(info.offset.x) > Math.abs(info.offset.y) && show(index + (info.offset.x < 0 ? 1 : -1))}>
-          <div className="flex h-full flex-col overflow-hidden px-4 pb-3 pt-28 text-center" style={{ background: DRINKS[prev].theme.edge }}>
+          <div className="flex h-full flex-col overflow-hidden px-4 pb-14 pt-28 text-center" style={{ background: DRINKS[prev].theme.edge }}>
             {/* the sauce "sea" that rises with each new dish */}
             <motion.div key={d.id} aria-hidden className="absolute inset-0" initial={{ y: "105%" }} animate={{ y: 0 }}
               transition={{ duration: 0.7, ease: [0.3, 0.7, 0.2, 1] }}
@@ -108,7 +120,9 @@ export default function MobileHome() {
         </motion.section>
 
         {/* menu */}
-        <section id="our-menu" aria-label="Our menu" className="flex min-h-[100svh] flex-col bg-[#fff4e3] pb-5 pt-28 text-[#2a1006]">
+        <div id="our-menu" />
+        <section aria-label="Our menu" className="sticky top-0 z-10 flex h-[100svh] flex-col bg-[#fff4e3] pb-14 pt-28 text-[#2a1006]">
+          <Sea color="#fff4e3" />
           <div className="px-5">
             <h2 className="text-4xl font-extrabold">Our menu</h2>
             <p className="text-sm">Freshly made and delivered. Swipe to see more.</p>
@@ -145,7 +159,9 @@ export default function MobileHome() {
         </section>
 
         {/* visit us */}
-        <section id="visit-us" aria-label="Visit us" className="relative min-h-[100svh] overflow-hidden bg-[#35150a] text-[#fff4e3]">
+        <div id="visit-us" />
+        <section aria-label="Visit us" className="relative z-20 min-h-[100svh] bg-[#35150a] text-[#fff4e3]">
+            <Sea color="#35150a" />
             <img src={CAFE_BG} alt="" className="absolute inset-0 h-full w-full object-cover object-[35%_center]" />
             <div className="absolute inset-0" style={{ background: "linear-gradient(#35150a, rgb(53 21 10 / .25) 16%, rgb(53 21 10 / .5) 55%, rgb(53 21 10 / .85))" }} />
             <div className="relative flex min-h-[100svh] flex-col gap-4 px-5 pt-32">

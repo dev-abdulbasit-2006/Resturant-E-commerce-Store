@@ -3,7 +3,7 @@ import { rs, supabase, useGet, useSend } from "./lib";
 
 type Order = {
   id: string; order_number: number; status: string; created_at: string; customer_name: string; phone: string;
-  address_text: string; area_name: string; notes: string; total: number; payment_method: string; payment_status: string; payment_reference: string | null;
+  auto_minutes: number | null; seconds_left: number | null; address_text: string; area_name: string; notes: string; total: number; payment_method: string; payment_status: string; payment_reference: string | null;
   items: { product_name: string; size_name: string | null; add_ons: string[]; quantity: number }[];
 };
 const NEXT: Record<string, [string, string]> = {
@@ -28,6 +28,7 @@ export default function Orders() {
   const [printing, setPrinting] = useState<string | null>(null);
   const seen = useRef<Set<string> | null>(null);
   const send = useSend();
+  const [minutes, setMinutes] = useState<Record<string, string>>({});
 
   useEffect(() => {
     const channel = supabase.channel("board")
@@ -81,6 +82,22 @@ export default function Orders() {
               <button className="btn noprint !bg-chili" onClick={() => confirm("Have you sent the money back?") && send.mutate([`/admin/orders/${o.id}/refunded`, "PATCH"])}>
                 Refund needed: mark refunded
               </button>
+            )}
+            {["placed", "accepted", "preparing"].includes(o.status) && !o.auto_minutes && (
+              <div className="noprint mt-3 flex items-center gap-2">
+                <input aria-label="Total minutes" type="number" min={5} max={180} className="field !w-24" value={minutes[o.id] ?? "15"}
+                  onChange={(e) => setMinutes({ ...minutes, [o.id]: e.target.value })} />
+                <button className="btn" disabled={send.isPending}
+                  onClick={() => send.mutate([`/admin/orders/${o.id}/auto`, "PATCH", { minutes: Number(minutes[o.id] ?? 15) }])}>
+                  Start auto (minutes)
+                </button>
+              </div>
+            )}
+            {o.auto_minutes && o.seconds_left != null && (
+              <p className="font-semibold">Auto: about {Math.ceil(o.seconds_left / 60)} min left of {o.auto_minutes}</p>
+            )}
+            {o.status === "delivered" && o.payment_method === "cod" && o.payment_status === "unpaid" && (
+              <button className="btn noprint" onClick={() => send.mutate([`/admin/orders/${o.id}/cash`, "PATCH"])}>Cash received</button>
             )}
             <div className="noprint mt-3 flex flex-wrap gap-2">
               {NEXT[o.status] && (

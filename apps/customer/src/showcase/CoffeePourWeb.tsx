@@ -8,7 +8,8 @@ import fontUrl from './assets/anybody.woff2'
 import { CAFE, DRINKS, money, type Drink } from './data'
 import { CARD, H, W, type StopId } from './layout'
 import { createEngine, type Engine } from './engine'
-import { IconBag, IconClose, IconLeft, IconMinus, IconPin, IconPlus, IconRight } from './icons'
+import { IconClose, IconLeft, IconMinus, IconPin, IconPlus, IconRight } from './icons'
+import { BasketIcon, PersonIcon } from '../icons'
 import './coffee-pour.css'
 
 const MOST = 9
@@ -267,6 +268,7 @@ export function CoffeePourWeb() {
             </button>
           ))}
         </nav>
+        <Link to="/login" className="cp-account" data-ink="1270" aria-label="Your account"><PersonIcon /></Link>
         <motion.button
           key="bag"
           type="button"
@@ -277,9 +279,8 @@ export function CoffeePourWeb() {
           onClick={() => setBagOpen((o) => !o)}
         >
           <motion.span key={landed} initial={landed ? { scale: 1.35, rotate: -10 } : false} animate={{ scale: 1, rotate: 0 }} transition={{ type: 'spring', stiffness: 420, damping: 13 }}>
-            <IconBag />
+            <BasketIcon />
           </motion.span>
-          Bag
           <b>
             <Roll value={landed} text={String(landed)} />
           </b>

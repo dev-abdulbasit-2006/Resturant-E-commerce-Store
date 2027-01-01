@@ -167,6 +167,11 @@ class OrderOut(Out):
     delivery_fee: int
     total: int
     created_at: datetime
+    auto_minutes: int | None = None
+    seconds_left: int | None = None
+    ride_seconds: int | None = None
+    ride_left: int | None = None
+    packing: bool = False
     items: list[OrderItemOut] = []
 
 
@@ -187,6 +192,10 @@ class OrderIn(In):
     payment_method: Literal["cod", "bank", "jazzcash", "easypaisa", "card"]
     expected_total: int = Field(ge=0)
     lines: list[LineIn] = Field(min_length=1, max_length=30)
+
+
+class AutoIn(In):
+    minutes: int = Field(ge=5, le=180)
 
 
 class StatusIn(In):

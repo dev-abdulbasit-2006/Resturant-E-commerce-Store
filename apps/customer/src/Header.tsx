@@ -1,5 +1,6 @@
 import { useEffect, useState, type MouseEvent } from "react";
 import { Link } from "react-router-dom";
+import { BasketIcon, PersonIcon } from "./icons";
 import { NAME } from "./lib";
 
 const TABS = [["Home", "/", "home"], ["Menu", "/menu", "our-menu"], ["Visit us", "/visit", "visit-us"]];
@@ -29,8 +30,8 @@ export default function Header({ pathname, count }: { pathname: string; count: n
   return (
     <header className={`pchead ${home ? `over at-${section}` : ""}`}>
       <Link to="/" onClick={go("home")} className="brand">{NAME}</Link>
-      {!home && <Link to="/login" className="pill !px-3">Account</Link>}
-      <Link to="/cart" className="pill">Bag <b>{count}</b></Link>
+      <Link to="/login" aria-label="Your account" className="pill !w-10 justify-center !px-0"><PersonIcon /></Link>
+      <Link to="/cart" aria-label={`Your basket, ${count} items`} className="pill"><BasketIcon /> <b>{count}</b></Link>
       <nav>
         {TABS.map(([label, to, id]) => <Link key={id} to={to} onClick={go(id)} aria-current={active(to, id) || undefined}>{label}</Link>)}
       </nav>

@@ -49,7 +49,7 @@ html { scroll-behavior: smooth; }
 .rail > .dish { flex: 0 0 76%; scroll-snap-align: center; display: flex; flex-direction: column; justify-content: space-between; }
 @media (min-width: 640px) { .rail { display: grid; grid-template-columns: 1fr 1fr; overflow: visible; padding-inline: 0; } }
 .pchead { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; padding: .75rem 0 .25rem; color: #2a1006; }
-.pchead .brand { margin-right: auto; max-width: 72%; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font: 800 .9rem var(--font-display); }
+.pchead .brand { margin-right: auto; max-width: 60%; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font: 800 .9rem var(--font-display); }
 .pchead .pill { display: flex; gap: .4rem; align-items: center; min-height: 2.5rem; padding: 0 .9rem; border-radius: 99px; background: rgb(80 25 0 / .14); font-size: .85rem; font-weight: 700; }
 .pchead b { display: grid; place-items: center; width: 1.5rem; height: 1.5rem; border-radius: 99px; background: #35150a; color: #fff; font-size: .75rem; }
 .pchead nav { display: flex; width: 100%; justify-content: center; gap: 2rem; }
@@ -64,6 +64,12 @@ html { scroll-behavior: smooth; }
 @font-face { font-family: "Anybody"; src: url("./showcase/assets/anybody.woff2") format("woff2"); font-weight: 100 900; font-stretch: 50% 150%; font-display: swap; }
 .mstage h2, .mstage .mword, .mstage .mcard-word, .pchead .brand { font-family: "Anybody", var(--font-display); }
 .mword { font-weight: 900; line-height: 1; font-stretch: 72%; }
-.mcard { display: flex; flex-direction: column; flex: 0 0 auto; width: min(74vw, 19rem); height: min(calc(100svh - 18rem), 30rem); padding: 1rem; border-radius: 1.75rem; box-shadow: 0 18px 30px rgb(80 30 0 / .28); }
+.mcard { display: flex; flex-direction: column; flex: 0 0 auto; width: min(74vw, 19rem); height: min(calc(100svh - 20.5rem), 30rem); padding: 1rem; border-radius: 1.75rem; box-shadow: 0 18px 30px rgb(80 30 0 / .28); }
 .mcard-word { text-align: center; font-weight: 900; line-height: 1; font-stretch: 70%; white-space: nowrap; }
 .pchead.over.at-our-menu { background: linear-gradient(#fff4e3 75%, transparent); }
+.sea { position: absolute; left: 0; right: 0; bottom: calc(100% - 1px); height: 3.5rem; overflow: hidden; pointer-events: none; }
+.sea svg { position: absolute; bottom: 0; left: 0; width: 200%; height: 100%; animation: drift 9s linear infinite; }
+.sea svg:nth-child(2) { height: 80%; animation-duration: 6s; animation-direction: reverse; }
+.sea svg:nth-child(3) { height: 62%; animation-duration: 4.5s; }
+@keyframes drift { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) { .sea svg { animation: none; } }

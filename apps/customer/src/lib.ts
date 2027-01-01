@@ -20,6 +20,7 @@ export type Paged<T> = { items: T[]; total: number; page: number; page_size: num
 export type Order = {
   id: string; order_number: number; status: string; total: number; created_at: string;
   payment_method: string; payment_status: string; payment_reference: string | null; subtotal: number; delivery_fee: number; area_name: string; address_text: string;
+  seconds_left: number | null; ride_seconds: number | null; ride_left: number | null; packing: boolean;
   items: { product_name: string; quantity: number }[];
 };
 

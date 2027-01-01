@@ -681,3 +681,6 @@ a.cp-place { display: grid; place-items: center; }
 .cp-full { position: absolute; right: 250px; top: 36px; z-index: 5; pointer-events: auto; color: var(--bar); font-weight: 700; text-decoration: underline; }
 .cp-btn:disabled { opacity: .55; }
 .cp-reserve { display: inline-block; margin-left: 12px; padding: 14px 24px; border: 2px solid #ffe2b8; border-radius: 999px; color: #ffe2b8; font-weight: 700; pointer-events: auto; }
+
+.cp-root .cp-account { right: 188px; width: 44px; justify-content: center; border-radius: 22px; background: color-mix(in srgb, var(--bar) 13%, transparent); }
+.cp-root .cp-account[data-tone="cafe"] { background: rgb(44 18 8 / 62%); }

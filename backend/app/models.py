@@ -138,6 +138,8 @@ class Order(Base):
     delivery_fee: Mapped[int]
     total: Mapped[int]
     idempotency_key: Mapped[uuid.UUID]
+    auto_started_at: Mapped[datetime | None]
+    auto_minutes: Mapped[int | None]
     created_at: Mapped[datetime] = created()
     updated_at: Mapped[datetime] = mapped_column(server_default=func.now(), onupdate=func.now())
     __table_args__ = (
